@@ -1,0 +1,34 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  /* leve textura de "papel" para reforçar o traço à mão */
+  background-image: radial-gradient(#0000000a 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* Borda "desenhada à mão": leve rotação assimétrica + borda grossa preta.
+   Usada em cards, botões e badges para fugir do visual "vetorizado perfeito". */
+.sketch-border {
+  border: 3px solid theme("colors.ink");
+  border-radius: theme("borderRadius.card");
+  box-shadow: theme("boxShadow.sticker");
+}
+
+/* Respeita usuários que pedem menos animação no sistema operacional */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
